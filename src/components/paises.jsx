@@ -8,7 +8,7 @@ const pageLength = 30;
 export default function Paises() {
   const { loading, error, getAllPaises, countryToCode, ascendingOrder, descendingOrder } = useUniversity();
   const [sp, setSp] = useSearchParams();
-  const [active, setActive] = useState(null)
+  const [active, setActive] = useState(null);
 
   const page = Math.max(1, Number(sp.get("page") || 1));
   const totalPages = Math.max(1, Math.ceil(getAllPaises.length / pageLength));
@@ -21,41 +21,48 @@ export default function Paises() {
   const handleAsc = () => {
     ascendingOrder();
     setSp({ page: "1" });
-    setActive("ascend")
+    setActive("ascend");
   };
   const handleDesc = () => {
     descendingOrder();
     setSp({ page: "1" });
-    setActive("descend")
+    setActive("descend");
   };
 
-  
-
   return (
-    <div className="h-full p-4 flex flex-col justify-center items-center">
-      <div className="py-2 w-1/2 flex justify-between items-center">
-        <h1 className="text-4xl font-bold ">Paises</h1>
+    <div className="min-h-[70vh] p-4 flex flex-col items-center">
+      {/* Header */}
+      <div className="w-full max-w-[900px] flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+        <h1 className="text-2xl sm:text-3xl font-bold">Paises</h1>
         <div className="flex gap-2">
-          <button onClick={handleDesc} className={`px-3 py-1 border border-gray-300 rounded-lg hover:shadow-lg transition-all duration-300 ${active === "descend" ? "bg-black text-white" : ""}`}>Descending</button>
-          <button onClick={handleAsc} className={`px-3 py-1 border border-gray-300 rounded-lg hover:shadow-lg transition-all duration-300 ${active === "ascend" ? "bg-black text-white" : ""}`}>Ascending</button>
+          <button
+            onClick={handleDesc}
+            className={`px-3 py-1 border rounded ${active === "descend" ? "font-semibold" : ""}`}
+          >
+            Descending
+          </button>
+          <button
+            onClick={handleAsc}
+            className={`px-3 py-1 border rounded ${active === "ascend" ? "font-semibold" : ""}`}
+          >
+            Ascending
+          </button>
         </div>
       </div>
 
-      <div className="border border-gray-300 rounded flex flex-col max-h-[50vh] overflow-y-auto w-1/2 shadow-lg">
+      {/* Lista */}
+      <div className="mt-4 w-full max-w-[900px] border rounded flex flex-col max-h-[60vh] overflow-y-auto">
         {items.map((country) => {
           const code = countryToCode.get(country);
           return (
-            <div key={country} className="flex justify-between items-center p-2">
-              <Link to={`/${encodeURIComponent(country)}`} className="hover:underline transition-all duration-500">
+            <div key={country} className="flex justify-between items-center p-2 border-b">
+              <Link to={`/${encodeURIComponent(country)}`} className="hover:underline">
                 {country}
               </Link>
               {code ? (
-                <img
-                  src={`https://flagcdn.com/24x18/${code}.png`}
-                  alt={`Bandera de ${country}`}
-                />
+                <img src={`https://flagcdn.com/24x18/${code}.png`} alt={`Bandera de ${country}`} />
               ) : (
-                <span className="text-xs text-gray-500">Sin bandera</span>
+                <span className="text-xs">Sin bandera</span>
               )}
             </div>
           );
